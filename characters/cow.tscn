@@ -1,0 +1,153 @@
+[gd_scene load_steps=22 format=3 uid="uid://chcpcfc2icpx2"]
+
+[ext_resource type="Texture2D" uid="uid://dhxwqmoudo7e2" path="res://assets/SproutLands-Basic/Characters/Free Cow Sprites.png" id="1_4hny0"]
+[ext_resource type="Script" path="res://characters/cow.gd" id="1_48fga"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hy2ud"]
+size = Vector2(16, 8)
+
+[sub_resource type="Animation" id="Animation_kvsd0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_nfa0a"]
+resource_name = "idle"
+length = 2.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8, 2, 2.2, 2.4, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 2, 0, 2, 0, 2, 1, 2, 0, 2, 0, 2, 0, 2]
+}
+
+[sub_resource type="Animation" id="Animation_8okq7"]
+resource_name = "walk"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 4]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ookes"]
+_data = {
+"RESET": SubResource("Animation_kvsd0"),
+"idle": SubResource("Animation_nfa0a"),
+"walk": SubResource("Animation_8okq7")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_b8lda"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t7pot"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h1mvh"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_nm67m"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_e2kb8"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_b8lda")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_t7pot")
+blend_point_1/pos = Vector2(0, -1)
+blend_point_2/node = SubResource("AnimationNodeAnimation_h1mvh")
+blend_point_2/pos = Vector2(1, 0)
+blend_point_3/node = SubResource("AnimationNodeAnimation_nm67m")
+blend_point_3/pos = Vector2(-1, 0)
+blend_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bh1sq"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_op5ny"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xpfh4"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_gnp21"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_yi4i1"]
+blend_point_0/node = SubResource("AnimationNodeAnimation_bh1sq")
+blend_point_0/pos = Vector2(0, 1)
+blend_point_1/node = SubResource("AnimationNodeAnimation_op5ny")
+blend_point_1/pos = Vector2(1, 0)
+blend_point_2/node = SubResource("AnimationNodeAnimation_xpfh4")
+blend_point_2/pos = Vector2(0, -1)
+blend_point_3/node = SubResource("AnimationNodeAnimation_gnp21")
+blend_point_3/pos = Vector2(-1, 0)
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_o0awf"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_udg1r"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wv2bu"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_yx5v3"]
+states/End/position = Vector2(635, 102)
+states/Idle/node = SubResource("AnimationNodeBlendSpace2D_e2kb8")
+states/Idle/position = Vector2(238.907, 102)
+states/Start/position = Vector2(53, 102)
+states/Walk/node = SubResource("AnimationNodeBlendSpace2D_yi4i1")
+states/Walk/position = Vector2(442.907, 102)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_o0awf"), "Idle", "Walk", SubResource("AnimationNodeStateMachineTransition_udg1r"), "Walk", "Idle", SubResource("AnimationNodeStateMachineTransition_wv2bu")]
+graph_offset = Vector2(-121.21, 2)
+
+[node name="Cow" type="CharacterBody2D"]
+script = ExtResource("1_48fga")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4hny0")
+hframes = 3
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 9)
+shape = SubResource("RectangleShape2D_hy2ud")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_ookes")
+}
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+tree_root = SubResource("AnimationNodeStateMachine_yx5v3")
+anim_player = NodePath("../AnimationPlayer")
+active = true
+parameters/Idle/blend_position = Vector2(0, 0)
+parameters/Walk/blend_position = Vector2(0, 0)
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

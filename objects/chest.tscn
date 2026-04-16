@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwgo78wgqeadh"]
+
+[ext_resource type="Texture2D" uid="uid://b1kgwpx7t47n3" path="res://assets/SproutLands-Basic/Objects/Chest.png" id="1_nx203"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3otj8"]
+size = Vector2(16, 7)
+
+[node name="Chest" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_nx203")
+hframes = 5
+vframes = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4.5)
+shape = SubResource("RectangleShape2D_3otj8")
